@@ -4,7 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Compound Growth & Goal Calculator — Real Purchasing Power Simulator</title>
-  <meta name="description" content="Calculate compound interest, time to reach your financial goal, or required monthly contribution with inflation-adjusted real purchasing power." />
+  <meta name="description" content="Free compound interest and financial goal calculator. Simulate future value, exact time to reach a target, or required monthly savings with inflation-adjusted real purchasing power." />
+  <meta property="og:title" content="Compound Growth & Goal Calculator" />
+  <meta property="og:description" content="Calculate future portfolio value, time to goal, or required monthly savings—adjusted for inflation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/compound-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Compound Growth & Goal Simulator",
+    "url": "https://gazozzy.github.io/compound-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Calculate future value, time to reach a savings goal, or required monthly contribution with inflation-adjusted real purchasing power."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between Projected Balance and Real Purchasing Power?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Projected Balance is the nominal amount of money in your account in the future. Real Purchasing Power adjusts that future number for annual inflation, showing what that money would be worth in today's dollars (or chosen currency)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does contribution timing (beginning vs. end of month) affect returns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Contributing at the beginning of each month (Annuity Due) gives every deposit one extra month to compound compared to end-of-month contributions (Ordinary Annuity), slightly increasing your final balance over long horizons."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the monthly interest rate calculated from the annual rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This calculator converts the expected annual return into an effective monthly compounding rate using (1 + r_annual)^(1/12) - 1, ensuring the annual growth rate matches your input exactly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this simulator account for taxes or brokerage fees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. To estimate after-fee or after-tax growth, subtract your expected annual fee or tax drag from the Expected Annual Return (%) input."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this calculator for any currency or inflation environment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The underlying compound growth and inflation discounting formulas are universal. Simply select your currency symbol and enter the expected return and inflation rates relevant to your economy."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #0f172a;
@@ -22,8 +88,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px;
+      line-height: 1.6;
+      padding: 24px 16px 48px;
     }
     .container {
       max-width: 960px;
@@ -33,7 +99,7 @@
       margin-bottom: 24px;
     }
     header h1 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -67,6 +133,7 @@
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 20px;
+      margin-bottom: 32px;
     }
     @media (max-width: 780px) {
       .grid { grid-template-columns: 1fr; }
@@ -124,11 +191,12 @@
       font-weight: 800;
       color: var(--accent);
       margin-top: 4px;
+      line-height: 1.2;
     }
     .hero-result .sub {
       font-size: 0.88rem;
       color: var(--accent-2);
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .stats {
       display: grid;
@@ -200,6 +268,97 @@
       margin-top: 12px;
       font-size: 0.8rem;
       color: var(--warn);
+    }
+    .content-section {
+      margin-top: 28px;
+    }
+    .content-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .content-section p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) {
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+    .formula-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .formula-box h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .formula-box code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    details {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-left: 12px;
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    details p {
+      margin-top: 10px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
     }
   </style>
 </head>
@@ -318,6 +477,59 @@
         <div class="note hidden" id="warn-note"></div>
       </div>
     </div>
+
+    <section class="card content-section">
+      <h2>How Compound Growth &amp; Real Purchasing Power Work</h2>
+      <p>
+        Compound growth occurs when your investment earnings generate their own earnings over time. Unlike simple interest, which only applies to your initial principal, compounding accelerates exponentially the longer your capital stays invested.
+      </p>
+      <p>
+        However, nominal balances alone can be misleading over multi-decade horizons. That is why this simulator also discounts every yearly milestone by your expected inflation rate to show its <strong>Real Purchasing Power</strong> in today's money.
+      </p>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <h3>Effective Monthly Rate</h3>
+          <code>r_m = (1 + r_annual)^(1/12) − 1</code>
+          <p>Converts your annual return into an exact monthly compounding factor so 12 months of growth equals your annual rate.</p>
+        </div>
+        <div class="formula-box">
+          <h3>Inflation-Adjusted Real Value</h3>
+          <code>Real Value = Nominal Balance / (1 + i)^t</code>
+          <p>Discounts the projected balance at year <em>t</em> using annual inflation <em>i</em> to reflect what that balance can actually buy today.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What is the difference between Projected Balance and Real Purchasing Power?</summary>
+          <p>Projected Balance is the exact nominal number you would see in your account at the end of the period. Real Purchasing Power removes the effect of inflation so you can understand what that future sum is worth in today's prices.</p>
+        </details>
+        <details>
+          <summary>How does contribution timing (beginning vs. end of month) change the result?</summary>
+          <p>Depositing at the beginning of each month (Annuity Due) means each contribution earns an extra month of compound return compared to depositing at the end of the month (Ordinary Annuity). Over 10–30 years, this small shift adds up noticeably.</p>
+        </details>
+        <details>
+          <summary>What annual return and inflation rates should I use?</summary>
+          <p>Rates depend on your asset class and currency. Many long-term USD equity planners model 7%–10% nominal returns with 2.5%–3% inflation, while conservative savings or high-inflation currencies require adjusting both inputs accordingly.</p>
+        </details>
+        <details>
+          <summary>Does this calculator account for taxes or management fees?</summary>
+          <p>No. To model after-fee or after-tax performance, reduce the Expected Annual Return (%) input by your estimated annual expense ratio or tax drag.</p>
+        </details>
+        <details>
+          <summary>How does "Time to Reach Goal" handle zero or negative returns?</summary>
+          <p>If your return is 0% and you make monthly contributions, the simulator calculates the exact months needed through pure saving. If both monthly contribution and return are zero or negative, the goal cannot be reached and the simulator alerts you.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p>Compound Growth &amp; Goal Simulator — Mathematical planning tool for educational purposes only; not financial advice.</p>
+    </footer>
   </div>
 
   <script>
@@ -409,7 +621,7 @@
         } else {
           let bal = P;
           let m = 0;
-          const maxMonths = 1200; // 100 years cap
+          const maxMonths = 1200;
           while (bal < target && m < maxMonths) {
             m++;
             if (startTiming) bal += PMT;
