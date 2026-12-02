@@ -90,11 +90,45 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 48px;
     }
     .container {
       max-width: 960px;
       margin: 0 auto;
+    }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-right: auto;
+      letter-spacing: 0.02em;
+    }
+    .topnav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .topnav a:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .topnav a.active {
+      color: #0f172a;
+      background: var(--accent);
     }
     header {
       margin-bottom: 24px;
@@ -361,10 +395,20 @@
       color: var(--muted);
       font-size: 0.8rem;
     }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <nav class="topnav">
+      <span class="brand">FinMath Tools</span>
+      <a href="https://gazozzy.github.io/compound-calculator/" class="active">Compound Growth</a>
+      <a href="https://gazozzy.github.io/loan-payoff-calculator/">Loan Payoff</a>
+    </nav>
+
     <header>
       <h1>Compound Growth &amp; Goal Simulator</h1>
       <p>Calculate future portfolio value, exact time to reach a target, or required monthly savings—with inflation adjustment.</p>
@@ -529,7 +573,7 @@
     </section>
 
     <footer>
-      <p>Compound Growth &amp; Goal Simulator — Mathematical planning tool for educational purposes only; not financial advice.</p>
+      <p>FinMath Tools — <a href="https://gazozzy.github.io/compound-calculator/">Compound Growth Simulator</a> · <a href="https://gazozzy.github.io/loan-payoff-calculator/">Loan Payoff Simulator</a>. Mathematical planning tool for educational purposes only; not financial advice.</p>
     </footer>
   </div>
 
