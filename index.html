@@ -452,6 +452,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -476,8 +477,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Growth Parameters</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -488,10 +490,18 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="initial">Initial Deposit</label>
-            <input type="number" id="initial" value="5000" min="0" step="100" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"initial":5000,"monthly":400,"target":100000,"years":10,"rate":8,"inflation":2.5,"timing":"end"}'>10-Yr Default</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"initial":10000,"monthly":600,"target":500000,"years":30,"rate":8,"inflation":2.5,"timing":"end"}'>30-Yr Wealth</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"initial":10000,"monthly":1000,"target":250000,"years":15,"rate":8,"inflation":2.5,"timing":"start"}'>High Saver ($1k/mo)</button>
+        </div>
+
+        <div class="form-group">
+          <label for="initial">Initial Deposit</label>
+          <input type="number" id="initial" value="5000" min="0" step="100" />
         </div>
 
         <div class="form-group" id="group-monthly">
@@ -509,28 +519,38 @@
           <input type="number" id="years" value="10" min="1" max="60" step="1" />
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="rate">Expected Annual Return (%)</label>
-            <input type="number" id="rate" value="8" min="-50" max="100" step="0.1" />
-          </div>
-          <div class="form-group">
-            <label for="inflation">Annual Inflation (%)</label>
-            <input type="number" id="inflation" value="2.5" min="0" max="100" step="0.1" />
-          </div>
+        <div class="form-group">
+          <label for="rate">Expected Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About Expected Annual Return" aria-expanded="false" data-tip="Nominal annual return converted to an exact effective monthly compounding rate: (1 + r)^(1/12) − 1.">?</button></label>
+          <input type="number" id="rate" value="8" min="-50" max="100" step="0.1" />
         </div>
 
-        <div class="form-group">
-          <label for="timing">Contribution Timing</label>
-          <select id="timing">
-            <option value="end">End of each month (Ordinary)</option>
-            <option value="start">Beginning of each month (Annuity Due)</option>
-          </select>
-        </div>
+        <details class="ux-adv" data-summary-template="{inflation:pct1} inf · {timing} of mo">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Inflation &amp; Timing <span class="ux-adv-count">(2)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="form-group">
+              <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Used to discount your nominal ending balance back into today's purchasing power: Nominal ÷ (1 + i)^t.">?</button></label>
+              <input type="number" id="inflation" value="2.5" min="0" max="100" step="0.1" />
+            </div>
+
+            <div class="form-group">
+              <label for="timing">Contribution Timing <button type="button" class="ux-tip-btn" aria-label="About Contribution Timing" aria-expanded="false" data-tip="Beginning of month (Annuity Due) earns one extra month of compounding on every deposit compared to End of month (Ordinary).">?</button></label>
+              <select id="timing">
+                <option value="end">End of each month (Ordinary)</option>
+                <option value="start">Beginning of each month (Annuity Due)</option>
+              </select>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Result">
           <div class="label" id="hero-label">Projected Balance</div>
           <div class="value" id="hero-value">$0</div>
           <div class="sub" id="hero-sub">Real purchasing power today: $0</div>
@@ -970,5 +990,6 @@
     calculate();
   </script>
   <script src="/share.js" defer></script>
+  <script src="/calc-ux.js" defer></script>
 </body>
 </html>
