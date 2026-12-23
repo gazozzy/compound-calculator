@@ -14,5 +14,5 @@ A free, transparent compound interest and financial goal simulator that runs **1
 
 ## Links
 
-- [UseFinMath.com — All 35 Financial Calculators](https://usefinmath.com/)
+- [UseFinMath.com — All Financial Calculators](https://usefinmath.com/)
 - [Mathematical Deep-Dive Guides](https://usefinmath.com/guides/)
